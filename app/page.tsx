@@ -1,45 +1,38 @@
-import AnimatedBackground from "@/components/AnimatedBackground";
-import Splash from "@/components/Splash";
-import Hero from "@/components/Hero";
-import ImpactStrip from "@/components/ImpactStrip";
-import Experience from "@/components/Experience";
+import AnimatedBackground from "../components/AnimatedBackground";
+import Splash from "../components/Splash";
+import Hero from "../components/Hero";
+import Projects from "../components/Projects";
+import AboutSection from "../components/AboutSection";
+import SkillsBento from "../components/SkillsBento";
+import Experience from "../components/Experience";
 import { Award, Cpu, GraduationCap } from "lucide-react";
 
 export default function Home() {
   return (
-    <main className="relative overflow-x-clip bg-[#030303] text-zinc-100">
+    <main className="relative overflow-x-clip bg-[#09090b] text-zinc-100">
       <Splash />
       <AnimatedBackground />
 
       <Hero />
-      <ImpactStrip />
-
-      <section className="border-y border-white/10 bg-white/[0.02] py-10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-4 px-6 sm:px-10">
-          {["Python", "OpenCV", "YOLO", "TypeScript", "ServiceNow", "SEO"].map((skill) => (
-            <span key={skill} className="rounded-full border border-white/10 bg-black/25 px-4 py-2 text-xs font-semibold tracking-[0.16em] text-zinc-300 sm:text-sm">
-              {skill}
-            </span>
-          ))}
-        </div>
-      </section>
-
+      <Projects />
+      <AboutSection />
+      <SkillsBento />
       <Experience />
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:px-10 md:grid-cols-2" id="education">
+      <section className="mx-auto grid max-w-6xl gap-4 px-6 py-20 sm:px-10 md:grid-cols-2" id="education">
         <div>
           <h2 className="mb-8 flex items-center gap-2 text-2xl font-semibold text-white">
             <GraduationCap className="text-sky-300" /> Education
           </h2>
-          <div className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <div className="grid gap-4">
+            <div className="rounded-2xl border border-zinc-800 bg-white/[0.03] p-6 backdrop-blur-md">
               <h3 className="text-lg font-semibold text-white">Nagarjuna College of Engineering and Technology</h3>
-              <p className="mb-1 mt-2 text-sm text-sky-200">Bachelor of Engineering, Artificial Intelligence</p>
-              <p className="text-sm text-zinc-500">2023 - 2027</p>
+              <p className="mb-1 mt-2 font-mono text-[11px] uppercase tracking-[0.22em] text-sky-200">Bachelor of Engineering, Artificial Intelligence</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">2023 - 2027</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <div className="rounded-2xl border border-zinc-800 bg-white/[0.03] p-6 backdrop-blur-md">
               <h3 className="text-lg font-semibold text-white">Burn Hall School</h3>
-              <p className="text-sm text-zinc-500">Secondary Education</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">Secondary Education</p>
             </div>
           </div>
         </div>
@@ -54,9 +47,9 @@ export default function Home() {
               "Unity Certified",
               "Cyber Security & Privacy"
             ].map((cert) => (
-              <div key={cert} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-zinc-300">
+              <div key={cert} className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-white/[0.03] p-4 text-zinc-300 backdrop-blur-md">
                 <div className="h-2 w-2 rounded-full bg-sky-300" />
-                {cert}
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em]">{cert}</span>
               </div>
             ))}
           </div>

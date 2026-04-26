@@ -62,7 +62,7 @@ export default function Experience() {
       </h2>
 
       <div className="relative grid gap-6">
-        <div className="absolute left-2 top-0 hidden h-full w-px bg-white/15 md:block" />
+        <div className="absolute left-2 top-0 hidden h-full w-px bg-zinc-800 md:block" />
         {experiences.map((exp, i) => (
           <motion.div
             key={`${exp.company}-${exp.role}`}
@@ -70,16 +70,16 @@ export default function Experience() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.08, duration: 0.45, ease: "easeOut" }}
             viewport={{ once: true }}
-            className="relative rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm transition hover:border-sky-200/40 md:ml-10"
+            className="relative rounded-2xl border border-zinc-800 bg-white/[0.03] p-6 backdrop-blur-md transition hover:border-indigo-400/40 md:ml-10"
           >
-            <span className="absolute -left-[42px] top-8 hidden h-3.5 w-3.5 rounded-full border-2 border-sky-200/70 bg-[#030303] md:block" />
+            <span className="absolute -left-[42px] top-8 hidden h-3.5 w-3.5 rounded-full border-2 border-indigo-300/70 bg-[#09090b] md:block" />
 
             <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
                 <h3 className="text-xl font-semibold text-white sm:text-2xl">{exp.role}</h3>
-                <p className="text-sm font-medium text-zinc-400 sm:text-base">{exp.company}</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-400 sm:text-sm">{exp.company}</p>
               </div>
-              <div className="inline-flex items-center gap-2 text-sm text-zinc-500">
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500">
                 <CalendarDays size={16} /> {exp.date}
               </div>
             </div>
@@ -87,7 +87,7 @@ export default function Experience() {
             <ul className="mb-8 space-y-3">
               {exp.bullets.map((bullet) => (
                 <li key={bullet} className="flex gap-3 text-sm leading-7 text-zinc-300 sm:text-base">
-                  <ChevronRight className="mt-1 shrink-0 text-sky-300" size={18} />
+                  <ChevronRight className="mt-1 shrink-0 text-indigo-300" size={18} />
                     {bullet}
                 </li>
               ))}
@@ -95,7 +95,7 @@ export default function Experience() {
 
             <div className="flex flex-wrap gap-2">
               {exp.tags.map((tag) => (
-                <span key={tag} className="rounded-md border border-white/10 bg-black/20 px-3 py-1 text-xs font-medium text-zinc-400">
+                <span key={tag} className="rounded-md border border-zinc-800 bg-black/20 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                   #{tag}
                 </span>
               ))}
